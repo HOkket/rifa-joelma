@@ -231,7 +231,10 @@ function desenhar(){
   const lista = [...sel].sort((a,b)=>a-b);
   document.getElementById("acao").classList.toggle("on", lista.length>0);
   document.getElementById("selTxt").innerHTML = `<strong>${lista.length}</strong> número(s) · R$ ${(lista.length*5).toFixed(2).replace(".",",")}`;
-  const msg = `Olá! Quero comprar na Rifa Solidária da Joelma o(s) número(s): ${lista.join(", ")} (total R$ ${(lista.length*5).toFixed(2).replace(".",",")}). Meu nome é: `;
+  const total = (lista.length*5).toFixed(2).replace(".",",");
+  const msg = lista.length===1
+    ? `Olá! Quero comprar na Rifa Solidária da Joelma o número *${lista[0]}* (R$ ${total}).\nMeu nome é: `
+    : `Olá! Quero comprar na Rifa Solidária da Joelma os números:\n${lista.map(n=>`• *${n}*`).join("\n")}\n\nTotal: ${lista.length} números = R$ ${total}\nMeu nome é: `;
   document.getElementById("btnZap").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
 
