@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rifa Solidária – Recuperação de Joelma</title>
 <style>
   :root{--bg:#fff7ef;--card:#ffffffee;--ink:#2b2320;--muted:#7a6b63;--a1:#e63946;--a2:#f4a261;--a3:#e9c46a;
@@ -54,7 +54,7 @@
   .num.sel{background:var(--ok);color:#fff;border-color:var(--ok);animation:pula .45s cubic-bezier(.3,1.8,.5,1)}
   @keyframes pula{0%{transform:scale(.7)}100%{transform:scale(1)}}
   .num.oculto{display:none}
-  .acao{position:fixed;left:50%;bottom:16px;transform:translate(-50%,150%);width:min(94vw,620px);z-index:10;background:#fff;border-radius:18px;
+  .acao{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,150%);width:min(94vw,620px);z-index:10;background:#fff;border-radius:18px;
         box-shadow:0 10px 40px rgba(0,0,0,.25);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
         transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
   .acao.on{transform:translate(-50%,0)}
@@ -238,6 +238,7 @@ function desenhar(){
   document.getElementById("btnZap").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
 
+document.body.appendChild(document.getElementById("acao")); // fica fixo na tela, fora do card
 document.getElementById("limpar").onclick=()=>{sel.clear();desenhar();};
 document.getElementById("busca").oninput=desenhar;
 document.getElementById("sorte").onclick=()=>{
